@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="quizz.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="0"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1338"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="question" custom_title="0" dock_id="1" table="4,8:mainquestion"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011700ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">DROP TABLE IF EXISTS reponse;
+DROP TABLE IF EXISTS question;
+DROP TABLE IF EXISTS quiz;
+
+CREATE TABLE quiz (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    titre TEXT NOT NULL,
+    description TEXT
+);
+
+CREATE TABLE question (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    quiz_id INTEGER NOT NULL,
+    enonce TEXT NOT NULL,
+    FOREIGN KEY (quiz_id) REFERENCES quiz(id)
+);
+
+CREATE TABLE reponse (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    question_id INTEGER NOT NULL,
+    texte TEXT NOT NULL,
+    est_correcte INTEGER NOT NULL DEFAULT 0,
+    FOREIGN KEY (question_id) REFERENCES question(id)
+);
+
+INSERT INTO quiz (titre, description) VALUES
+('Quiz Sport', 'Teste ton niveau sportif !'),
+('Quiz Histoire', 'Teste tes bases en Histoire !'),
+('Quiz Science nature', 'Teste tes bases en science et vie de la terre !');
+
+INSERT INTO question (quiz_id, enonce) VALUES
+(1, 'Combien de joueurs y a-t-il sur le terrain dans une équipe de football ?'),
+(1, 'Combien de temps dure un match de basketball en NBA ?'),
+(1, 'Quelle équipe a remporté la Coupe du monde de football en 2018 ?'),
+(1, 'Léon Marchand est connu dans quelle discipline sportive ?'),
+(1, 'En quelle année Michael Jordan a-t-il été drafté ?'),
+
+(2, 'Quelles sont les dates de la Seconde Guerre mondiale ?'),
+(2, 'Qui est Jean Moulin ?'),
+(2, 'Quand a été construite la tour Eiffel ?'),
+(2, 'Qui a conçu la statue de la Liberté ?'),
+(2, 'Combien de temps a duré la guerre de Cent Ans ?'),
+
+(3, 'Quelle planète est la plus proche du Soleil ?'),
+(3, 'Quel est le plus grand animal terrestre ?'),
+(3, 'Quel gaz indispensable à la vie respirons-nous ?'),
+(3, 'À quelle famille d''animaux appartient la baleine ?'),
+(3, 'Quel est le satellite naturel de la Terre ?');
+
+INSERT INTO reponse (question_id, texte, est_correcte) VALUES
+(1, '11', 1), (1, '9', 0), (1, '10', 0), (1, '12', 0),
+(2, '48 minutes', 1), (2, '60 minutes', 0), (2, '90 minutes', 0), (2, '30 minutes', 0),
+(3, 'La France', 1), (3, 'La Croatie', 0), (3, 'Le Brésil', 0), (3, 'L''Allemagne', 0),
+(4, 'La natation', 1), (4, 'Le tennis', 0), (4, 'L''athlétisme', 0), (4, 'Le judo', 0),
+(5, '1984', 1), (5, '1990', 0), (5, '1978', 0), (5, '1996', 0),
+
+(6, '1939-1945', 1), (6, '1914-1918', 0), (6, '1940-1946', 0), (6, '1936-1942', 0),
+(7, 'Un résistant français', 1), (7, 'Un général allemand', 0), (7, 'Un roi de France', 0), (7, 'Un écrivain', 0),
+(8, 'De 1887 à 1889', 1), (8, 'De 1850 à 1852', 0), (8, 'De 1900 à 1902', 0), (8, 'De 1789 à 1791', 0),
+(9, 'Bartholdi', 1), (9, 'Rodin', 0), (9, 'Michel-Ange', 0), (9, 'Eiffel seul', 0),
+(10, '116 ans', 1), (10, '100 ans', 0), (10, '50 ans', 0), (10, '200 ans', 0),
+
+(11, 'Mercure', 1), (11, 'Vénus', 0), (11, 'Mars', 0), (11, 'Jupiter', 0),
+(12, 'L''éléphant d''Afrique', 1), (12, 'La girafe', 0), (12, 'Le rhinocéros', 0), (12, 'L''hippopotame', 0),
+(13, 'L''oxygène', 1), (13, 'Le dioxyde de carbone', 0), (13, 'L''azote', 0), (13, 'L''hélium', 0),
+(14, 'Les mammifères', 1), (14, 'Les poissons', 0), (14, 'Les reptiles', 0), (14, 'Les amphibiens', 0),
+(15, 'La Lune', 1), (15, 'Phobos', 0), (15, 'Titan', 0), (15, 'Europe', 0);</sql><current_tab id="0"/></tab_sql></sqlb_project>
