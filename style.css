@@ -1,0 +1,87 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4fb;
+    color: #222;
+}
+
+header {
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 4rem;
+    letter-spacing: 4px;
+}
+
+.bleu  { color: #1a73e8; }
+.rouge { color: #e53935; }
+.jaune { color: #fbc02d; }
+
+main {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.carte {
+    display: block;
+    background: white;
+    padding: 18px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.carte strong { display: block; font-size: 1.2rem; color: #5b3df5; }
+.carte:hover { transform: translateY(-2px); }
+
+.bouton, button {
+    display: inline-block;
+    background: #5b3df5;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+fieldset { background: white; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 16px; }
+label { display: block; margin-bottom: 12px; }
+input[type="text"] { width: 100%; padding: 8px; margin: 4px 0; box-sizing: border-box; }
+.ligne-reponse { display: flex; align-items: center; gap: 8px; }
+.erreur { background: #ffe0e0; color: #a00; padding: 10px; border-radius: 8px; }
+
+.ligne-quiz {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ligne-quiz .carte {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.ligne-quiz form {
+    display: flex;
+}
+
+button.supprimer {
+    background: #e53935;
+    border-radius: 10px;
+    padding: 0 16px;
+}
+
+button.supprimer:hover {
+    background: #b71c1c;
+}
