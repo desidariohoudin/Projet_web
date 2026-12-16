@@ -10,13 +10,15 @@ $quizs = $pdo->query('SELECT id, titre, description FROM quiz')->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>QUIZZEO</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <link rel="stylesheet" href="style.css?v=2"></head>
 <body>
     <header>
         <h1>
-            <span class="bleu">Q</span><span class="rouge">UIZZE</span><span class="jaune">O</span>
+            <a href="index.php">
+                <span class="bleu">Q</span><span class="rouge">UIZZE</span><span class="jaune">O</span>
+            </a>
         </h1>
+        <a class="bouton" href="resultats.php">Résultats</a>
     </header>
     <main>
         <h2>Sélectionnez un quiz et c'est parti !</h2>

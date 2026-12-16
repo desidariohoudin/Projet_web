@@ -1,11 +1,13 @@
-body {
+﻿body {
     font-family: Arial, sans-serif;
     margin: 0;
     background: #f4f4fb;
     color: #222;
 }
 
+/* ===== En-tête : titre centré, bouton à droite ===== */
 header {
+    position: relative;
     background: white;
     padding: 30px 20px;
     text-align: center;
@@ -18,10 +20,22 @@ header h1 {
     letter-spacing: 4px;
 }
 
+header h1 a {
+    text-decoration: none;
+}
+
+header .bouton {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
 .bleu  { color: #1a73e8; }
 .rouge { color: #e53935; }
 .jaune { color: #fbc02d; }
 
+/* ===== Contenu ===== */
 main {
     max-width: 700px;
     margin: 30px auto;
@@ -54,12 +68,14 @@ main {
     cursor: pointer;
 }
 
+/* ===== Formulaires ===== */
 fieldset { background: white; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 16px; }
 label { display: block; margin-bottom: 12px; }
 input[type="text"] { width: 100%; padding: 8px; margin: 4px 0; box-sizing: border-box; }
 .ligne-reponse { display: flex; align-items: center; gap: 8px; }
 .erreur { background: #ffe0e0; color: #a00; padding: 10px; border-radius: 8px; }
 
+/* ===== Liste des quizz et suppression ===== */
 .ligne-quiz {
     display: flex;
     align-items: stretch;
@@ -85,3 +101,17 @@ button.supprimer {
 button.supprimer:hover {
     background: #b71c1c;
 }
+
+/* ===== Résultats ===== */
+.carte-resultat {
+    background: white;
+    padding: 18px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.carte-resultat h3 { margin-top: 0; color: #5b3df5; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; }

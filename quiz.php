@@ -54,6 +54,9 @@ if ($envoye) {
             'bonne' => $bonneReponse,
         ];
     }
+
+    $pdo->prepare('INSERT INTO resultat (quiz_id, quiz_titre, score, total) VALUES (?, ?, ?, ?)')
+        ->execute([$id, $quiz['titre'], $score, count($questions)]);
 }
 ?>
 <!DOCTYPE html>
@@ -62,7 +65,7 @@ if ($envoye) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($quiz['titre']) ?> - QUIZZEO</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
     <header>
@@ -71,6 +74,7 @@ if ($envoye) {
                 <span class="bleu">Q</span><span class="rouge">UIZZE</span><span class="jaune">O</span>
             </a>
         </h1>
+        <a class="bouton" href="resultats.php">Résultats</a>
     </header>
 
     <main>
