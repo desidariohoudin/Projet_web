@@ -100,7 +100,7 @@ if ($envoye) {
                         <?php foreach ($q['reponses'] as $rep): ?>
                             <label>
                                 <input type="radio" name="q<?= $q['id'] ?>"
-                                       value="<?= $rep['id'] ?>" required>
+                                       value="<?= $rep['id'] ?>">
                                 <?= htmlspecialchars($rep['texte']) ?>
                             </label>
                         <?php endforeach; ?>

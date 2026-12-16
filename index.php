@@ -19,7 +19,7 @@ $quizs = $pdo->query('SELECT id, titre, description FROM quiz')->fetchAll();
         </h1>
     </header>
     <main>
-        <h2>Voici nos différents quizzs</h2>
+        <h2>Sélectionnez un quiz et c'est parti !</h2>
         <?php foreach ($quizs as $quiz): ?>
             <div class="ligne-quiz">
                 <a class="carte" href="quiz.php?id=<?= $quiz['id'] ?>">
